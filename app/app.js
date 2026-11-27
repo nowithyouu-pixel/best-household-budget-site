@@ -114,8 +114,11 @@
   function budgetCard(b, spent) {
     var p = pct(spent, b.planned);
     var left = b.planned - spent;
-    var status = p >= 100 ? '<span class="pill over">Over budget</span>'
-      : (p >= 80 ? '<span class="pill warn">Nearly there</span>' : '<span class="pill">On track</span>');
+    var status;
+    if (spent > b.planned) status = '<span class="pill over">Over budget</span>';
+    else if (spent === b.planned && b.planned > 0) status = '<span class="pill blue">Fully used</span>';
+    else if (p >= 80) status = '<span class="pill warn">Nearly there</span>';
+    else status = '<span class="pill">On track</span>';
     return '<div class="card"><div class="goal-head"><h3>' + esc(b.category) + '</h3>' + status + '</div>' +
       '<p class="hint">' + esc(b.note) + '</p>' +
       '<div class="bar-row"><b>' + money(spent) + ' spent</b><span>of ' + money(b.planned) + ' · ' + p + '%</span></div>' +
