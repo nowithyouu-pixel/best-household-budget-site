@@ -78,22 +78,22 @@
 
   function drawBars(canvas, rows, valueKey, labelKey) {
     var ctx = canvas.getContext('2d');
-    var W = canvas.width, H = canvas.height, padL = 8, padB = 26, padT = 12;
+    var W = canvas.width, H = canvas.height, padR = 8, padB = 26, padT = 12, axisW = 52;
     var max = 0;
     rows.forEach(function (r) { if (r[valueKey] > max) max = r[valueKey]; });
     max = Math.ceil(max / 1000) * 1000 || 1000;
-    var bw = (W - padL * 2) / rows.length;
+    var bw = (W - axisW - padR) / rows.length;
     ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = '#e3dacb'; ctx.fillStyle = '#5b6a58';
-    ctx.font = '12px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+    ctx.strokeStyle = '#e3dacb';
+    var gridYs = [];
     for (var g = 0; g <= 4; g++) {
       var y = padT + (H - padB - padT) * (1 - g / 4);
-      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padL, y); ctx.stroke();
-      ctx.fillText('$' + (max * g / 4 / 1000) + 'k', padL + 2, y - 3);
+      gridYs.push(y);
+      ctx.beginPath(); ctx.moveTo(axisW, y); ctx.lineTo(W - padR, y); ctx.stroke();
     }
     rows.forEach(function (r, i) {
       var h = (r[valueKey] / max) * (H - padB - padT);
-      var x = padL + i * bw + bw * 0.18, w = bw * 0.64;
+      var x = axisW + i * bw + bw * 0.18, w = bw * 0.64;
       var y = H - padB - h;
       ctx.fillStyle = r.color || '#2f6b4f';
       ctx.beginPath();
@@ -105,6 +105,11 @@
       ctx.fillStyle = '#5b6a58'; ctx.font = '12px "Segoe UI", sans-serif';
       ctx.fillText(r[labelKey], x + w / 2, H - 8);
     });
+    /* Axis labels in their own gutter, left of the bars. */
+    ctx.fillStyle = '#5b6a58'; ctx.font = '12px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+    for (var g2 = 0; g2 <= 4; g2++) {
+      ctx.fillText('$' + (max * g2 / 4 / 1000) + 'k', 4, gridYs[g2] - 3);
+    }
   }
 
   /* ---------- shared bits ---------- */
