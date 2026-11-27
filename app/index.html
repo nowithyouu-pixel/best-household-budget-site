@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Ledger — Household Budget</title>
+<meta name="description" content="Hearth &amp; Ledger: a household budget planner for the Alvarez family. Track spending, plan budgets, reach savings goals and run the numbers — all offline, in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">⌂</span>
+    <span class="brand-name">Hearth <em>&amp;</em> Ledger</span>
+    <span class="brand-tag">The Alvarez household budget</span>
+  </a>
+  <nav class="mainnav" aria-label="Main">
+    <a href="#/" data-nav="dashboard">Dashboard</a>
+    <a href="#/transactions" data-nav="transactions">Transactions</a>
+    <a href="#/budgets" data-nav="budgets">Budgets</a>
+    <a href="#/goals" data-nav="goals">Goals</a>
+    <a href="#/calculators" data-nav="calculators">Calculators</a>
+    <a href="#/reports" data-nav="reports">Reports</a>
+  </nav>
+  <div class="month-pill" id="month-pill" title="Budget month">November 2026</div>
+</header>
+
+<main id="view" class="view" aria-live="polite"></main>
+
+<footer class="foot">
+  <p>Hearth &amp; Ledger keeps the Alvarez household budget on track. Your data stays in this browser — nothing is sent anywhere. <button class="linklike" id="reset-demo" type="button">Reset demo data</button></p>
+  <p class="foot-small">Built as a static site: no accounts, no tracking, no network requests. Figures shown are the household's own November 2026 numbers.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
